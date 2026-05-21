@@ -1,5 +1,6 @@
 package com.giftgenius.app.fragments;
 
+import android.app.Application;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -62,7 +63,9 @@ public class HomeFragment extends Fragment {
     }
 
     private void setupViewModel() {
-        viewModel = new GiftViewModel(GiftRepository.getInstance());
+        Application app = (Application) requireContext().getApplicationContext();
+        GiftRepository repository = GiftRepository.getInstance(app);
+        viewModel = new GiftViewModel(app, repository);
         viewModel.getGifts().observe(getViewLifecycleOwner(), gifts -> {
             if (gifts != null && !gifts.isEmpty()) {
                 giftList.clear();

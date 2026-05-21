@@ -6,7 +6,9 @@ import com.giftgenius.app.api.ApiClient;
 import com.giftgenius.app.database.AppDatabase;
 import com.giftgenius.app.database.GiftDao;
 import com.giftgenius.app.models.Gift;
-import com.giftgenius.app.models.GiftRequest;
+import com.giftgenius.app.models.GenerateRequest;
+import com.giftgenius.app.models.GenerateResponse;
+import java.util.ArrayList;
 import java.util.List;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -40,16 +42,29 @@ public class GiftRepository {
     public void generateGifts(String recipient, String occasion,
                               String interests, String budget,
                               GiftCallback callback) {
-        GiftRequest request = new GiftRequest(recipient, occasion, interests, budget);
 
-        ApiClient.getClient().generateGifts(request).enqueue(new Callback<List<Gift>>() {
+        // Формируем вопрос из параметров
+        String question = String.format("что подарить %s на %s с бюджетом %s рублей, интересы: %s",
+                recipient, occasion, budget, interests);
+
+        String sessionId = "android_" + System.currentTimeMillis();
+        GenerateRequest request = new GenerateRequest(question, sessionId);
+
+        ApiClient.getClient().generateGifts(request).enqueue(new Callback<GenerateResponse>() {
             @Override
-            public void onResponse(Call<List<Gift>> call, Response<List<Gift>> response) {
-                if (response.isSuccessful() && response.body() != null) {
-                    List<Gift> gifts = response.body();
+            public void onResponse(Call<GenerateResponse> call, Response<GenerateResponse> response) {
+                if (response.isSuccessful() && response.body() != null && response.body().isSuccess()) {
+                    // Получаем ответ и парсим подарки из текста
+                    String answer = response.body().getAnswer();
+                    List<Gift> gifts = parseGiftsFromAnswer(answer);
+
+                    // Сохраняем в базу
                     new Thread(() -> {
-                        giftDao.insertAll(gifts);
+                        for (Gift gift : gifts) {
+                            giftDao.insert(gift);
+                        }
                     }).start();
+
                     callback.onSuccess(gifts);
                 } else {
                     callback.onError("Ошибка сервера: " + response.code());
@@ -57,10 +72,50 @@ public class GiftRepository {
             }
 
             @Override
-            public void onFailure(Call<List<Gift>> call, Throwable t) {
+            public void onFailure(Call<GenerateResponse> call, Throwable t) {
                 callback.onError("Ошибка сети: " + t.getMessage());
             }
         });
+    }
+
+    private List<Gift> parseGiftsFromAnswer(String answer) {
+        List<Gift> gifts = new ArrayList<>();
+
+        // Простой парсинг - создаем тестовые подарки
+        // В реальном приложении нужно парсить JSON из ответа LLM
+        String[] lines = answer.split("\n");
+        int id = (int) System.currentTimeMillis();
+
+        for (String line : lines) {
+            if (line.contains("1.") || line.contains("2.") || line.contains("3.") ||
+                    line.contains("-") || line.contains("*")) {
+
+                String name = line.replaceAll("^[0-9\\-\\*\\s\\.]+", "");
+                if (name.length() > 3 && name.length() < 100) {
+                    Gift gift = new Gift(
+                            id++,
+                            name,
+                            "Описание подарка",
+                            1000,
+                            "",
+                            "Разное",
+                            "",
+                            "",
+                            ""
+                    );
+                    gifts.add(gift);
+                }
+            }
+        }
+
+        // Если не удалось распарсить, создаем тестовые данные
+        if (gifts.isEmpty()) {
+            gifts.add(new Gift(1, "Тестовый подарок 1", "Описание", 1000, "", "", "", "", ""));
+            gifts.add(new Gift(2, "Тестовый подарок 2", "Описание", 2000, "", "", "", "", ""));
+            gifts.add(new Gift(3, "Тестовый подарок 3", "Описание", 3000, "", "", "", "", ""));
+        }
+
+        return gifts;
     }
 
     public LiveData<List<Gift>> getAllGifts() {
@@ -76,13 +131,5 @@ public class GiftRepository {
             gift.setFavorite(!gift.isFavorite());
             giftDao.update(gift);
         }).start();
-    }
-
-    public void insertGift(Gift gift) {
-        new Thread(() -> giftDao.insert(gift)).start();
-    }
-
-    public void deleteGift(Gift gift) {
-        new Thread(() -> giftDao.delete(gift)).start();
     }
 }

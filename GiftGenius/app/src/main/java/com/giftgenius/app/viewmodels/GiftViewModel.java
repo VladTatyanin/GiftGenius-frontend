@@ -16,7 +16,8 @@ public class GiftViewModel extends AndroidViewModel {
     private MutableLiveData<String> error;
     private MutableLiveData<Boolean> offlineMode;
 
-    public GiftViewModel(GiftRepository repository) {
+    public GiftViewModel(Application application, GiftRepository repository) {
+        super(application);
         this.repository = repository;
         this.loading = new MutableLiveData<>();
         this.error = new MutableLiveData<>();

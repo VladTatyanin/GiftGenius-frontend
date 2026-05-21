@@ -1,5 +1,6 @@
 package com.giftgenius.app.fragments;
 
+import android.app.Application;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -46,7 +47,9 @@ public class FavoritesFragment extends Fragment {
     }
 
     private void setupViewModel() {
-        viewModel = new GiftViewModel(GiftRepository.getInstance());
+        Application app = (Application) requireContext().getApplicationContext();
+        GiftRepository repository = GiftRepository.getInstance(app);
+        viewModel = new GiftViewModel(app, repository);
         viewModel.getFavorites().observe(getViewLifecycleOwner(), favorites -> {
             if (favorites != null && !favorites.isEmpty()) {
                 favoriteList.clear();
