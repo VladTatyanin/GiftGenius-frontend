@@ -9,9 +9,10 @@ public class GenerateRequest {
     @SerializedName("session_id")
     private String sessionId;
 
-    public GenerateRequest(String question, String sessionId) {
-        this.question = question;
-        this.sessionId = sessionId;
+    public GenerateRequest(String recipient, String occasion, String interests, String budget) {
+        this.question = String.format("что подарить %s на %s с бюджетом %s рублей, интересы: %s",
+                recipient, occasion, budget, interests);
+        this.sessionId = "android_" + System.currentTimeMillis();
     }
 
     public String getQuestion() { return question; }

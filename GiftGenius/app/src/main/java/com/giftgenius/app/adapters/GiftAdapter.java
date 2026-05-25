@@ -3,7 +3,6 @@ package com.giftgenius.app.adapters;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -17,14 +16,23 @@ import java.util.List;
 public class GiftAdapter extends RecyclerView.Adapter<GiftAdapter.GiftViewHolder> {
     private List<Gift> giftList;
     private OnFavoriteClickListener favoriteListener;
+    private OnItemClickListener itemClickListener;
 
     public interface OnFavoriteClickListener {
         void onFavoriteClick(Gift gift);
     }
 
+    public interface OnItemClickListener {
+        void onItemClick(Gift gift);
+    }
+
     public GiftAdapter(List<Gift> giftList, OnFavoriteClickListener listener) {
         this.giftList = giftList;
         this.favoriteListener = listener;
+    }
+
+    public void setOnItemClickListener(OnItemClickListener listener) {
+        this.itemClickListener = listener;
     }
 
     @NonNull
@@ -52,9 +60,9 @@ public class GiftAdapter extends RecyclerView.Adapter<GiftAdapter.GiftViewHolder
     }
 
     class GiftViewHolder extends RecyclerView.ViewHolder {
-        private ImageView ivGiftImage, btnFavorite;
+        private ImageView ivGiftImage;
+        private ImageButton btnFavorite;
         private TextView tvName, tvPrice, tvDescription;
-        private Button btnBuy;
 
         public GiftViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -63,20 +71,13 @@ public class GiftAdapter extends RecyclerView.Adapter<GiftAdapter.GiftViewHolder
             tvName = itemView.findViewById(R.id.tv_gift_name);
             tvPrice = itemView.findViewById(R.id.tv_gift_price);
             tvDescription = itemView.findViewById(R.id.tv_gift_description);
-            btnBuy = itemView.findViewById(R.id.btn_buy);
         }
 
         public void bind(Gift gift) {
             tvName.setText(gift.getName());
             tvPrice.setText(String.format("%d ₽", gift.getPrice()));
             tvDescription.setText(gift.getDescription());
-
-            if (gift.getImageUrl() != null && !gift.getImageUrl().isEmpty()) {
-                Glide.with(itemView.getContext())
-                        .load(gift.getImageUrl())
-                        .placeholder(R.drawable.ic_gift_placeholder)
-                        .into(ivGiftImage);
-            }
+            ivGiftImage.setImageResource(R.drawable.ic_gift_placeholder);
 
             btnFavorite.setImageResource(
                     gift.isFavorite() ? R.drawable.ic_favorite_filled : R.drawable.ic_favorite
@@ -88,8 +89,10 @@ public class GiftAdapter extends RecyclerView.Adapter<GiftAdapter.GiftViewHolder
                 }
             });
 
-            btnBuy.setOnClickListener(v -> {
-                // Открытие ссылки на маркетплейс
+            itemView.setOnClickListener(v -> {
+                if (itemClickListener != null) {
+                    itemClickListener.onItemClick(gift);
+                }
             });
         }
     }

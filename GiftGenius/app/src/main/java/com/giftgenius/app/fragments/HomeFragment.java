@@ -98,8 +98,8 @@ public class HomeFragment extends Fragment {
         giftAdapter = new GiftAdapter(giftList, gift -> {
             viewModel.toggleFavorite(gift);
             Toast.makeText(getContext(),
-                    gift.isFavorite() ? getString(R.string.added_to_favorites) :
-                            getString(R.string.removed_from_favorites),
+                    gift.isFavorite() ? getString(R.string.removed_from_favorites) :
+                            getString(R.string.added_to_favorites),
                     Toast.LENGTH_SHORT).show();
         });
         rvResults.setLayoutManager(new LinearLayoutManager(getContext()));

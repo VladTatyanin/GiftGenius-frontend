@@ -1,20 +1,28 @@
 package com.giftgenius.app.repository;
 
 import android.app.Application;
+import android.util.Log;
 import androidx.lifecycle.LiveData;
 import com.giftgenius.app.api.ApiClient;
 import com.giftgenius.app.database.AppDatabase;
 import com.giftgenius.app.database.GiftDao;
-import com.giftgenius.app.models.Gift;
 import com.giftgenius.app.models.GenerateRequest;
 import com.giftgenius.app.models.GenerateResponse;
+import com.giftgenius.app.models.Gift;
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
 public class GiftRepository {
+    private static final String TAG = "GiftRepository";
     private static GiftRepository instance;
     private GiftDao giftDao;
     private LiveData<List<Gift>> allGifts;
@@ -43,22 +51,18 @@ public class GiftRepository {
                               String interests, String budget,
                               GiftCallback callback) {
 
-        // Формируем вопрос из параметров
-        String question = String.format("что подарить %s на %s с бюджетом %s рублей, интересы: %s",
-                recipient, occasion, budget, interests);
-
         String sessionId = "android_" + System.currentTimeMillis();
-        GenerateRequest request = new GenerateRequest(question, sessionId);
+        GenerateRequest request = new GenerateRequest(recipient, occasion, interests, budget);
 
         ApiClient.getClient().generateGifts(request).enqueue(new Callback<GenerateResponse>() {
             @Override
             public void onResponse(Call<GenerateResponse> call, Response<GenerateResponse> response) {
                 if (response.isSuccessful() && response.body() != null && response.body().isSuccess()) {
-                    // Получаем ответ и парсим подарки из текста
                     String answer = response.body().getAnswer();
+                    Log.d(TAG, "Server response: " + answer);
+
                     List<Gift> gifts = parseGiftsFromAnswer(answer);
 
-                    // Сохраняем в базу
                     new Thread(() -> {
                         for (Gift gift : gifts) {
                             giftDao.insert(gift);
@@ -73,6 +77,7 @@ public class GiftRepository {
 
             @Override
             public void onFailure(Call<GenerateResponse> call, Throwable t) {
+                Log.e(TAG, "Network error", t);
                 callback.onError("Ошибка сети: " + t.getMessage());
             }
         });
@@ -80,39 +85,39 @@ public class GiftRepository {
 
     private List<Gift> parseGiftsFromAnswer(String answer) {
         List<Gift> gifts = new ArrayList<>();
+        int id = (int) System.currentTimeMillis() % 100000;
 
-        // Простой парсинг - создаем тестовые подарки
-        // В реальном приложении нужно парсить JSON из ответа LLM
-        String[] lines = answer.split("\n");
-        int id = (int) System.currentTimeMillis();
-
-        for (String line : lines) {
-            if (line.contains("1.") || line.contains("2.") || line.contains("3.") ||
-                    line.contains("-") || line.contains("*")) {
-
-                String name = line.replaceAll("^[0-9\\-\\*\\s\\.]+", "");
-                if (name.length() > 3 && name.length() < 100) {
-                    Gift gift = new Gift(
-                            id++,
-                            name,
-                            "Описание подарка",
-                            1000,
-                            "",
-                            "Разное",
-                            "",
-                            "",
-                            ""
-                    );
-                    gifts.add(gift);
-                }
+        try {
+            answer = answer.trim();
+            if (answer.startsWith("```json")) {
+                answer = answer.substring(7);
             }
-        }
+            if (answer.startsWith("```")) {
+                answer = answer.substring(3);
+            }
+            if (answer.endsWith("```")) {
+                answer = answer.substring(0, answer.length() - 3);
+            }
+            answer = answer.trim();
 
-        // Если не удалось распарсить, создаем тестовые данные
-        if (gifts.isEmpty()) {
-            gifts.add(new Gift(1, "Тестовый подарок 1", "Описание", 1000, "", "", "", "", ""));
-            gifts.add(new Gift(2, "Тестовый подарок 2", "Описание", 2000, "", "", "", "", ""));
-            gifts.add(new Gift(3, "Тестовый подарок 3", "Описание", 3000, "", "", "", "", ""));
+            Gson gson = new Gson();
+            JsonObject jsonObject = gson.fromJson(answer, JsonObject.class);
+            JsonArray giftsArray = jsonObject.getAsJsonArray("gifts");
+
+            for (int i = 0; i < giftsArray.size() && i < 5; i++) {
+                JsonObject giftObj = giftsArray.get(i).getAsJsonObject();
+
+                String name = giftObj.get("name").getAsString();
+                int price = giftObj.get("price").getAsInt();
+                String description = giftObj.get("description").getAsString();
+
+                Gift gift = new Gift(id++, name, description, price, false);
+                gifts.add(gift);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            Gift fallback = new Gift(id, "Идея подарка", answer.substring(0, Math.min(150, answer.length())), 1000, false);
+            gifts.add(fallback);
         }
 
         return gifts;
@@ -131,5 +136,17 @@ public class GiftRepository {
             gift.setFavorite(!gift.isFavorite());
             giftDao.update(gift);
         }).start();
+    }
+
+    public void insertGift(Gift gift) {
+        new Thread(() -> giftDao.insert(gift)).start();
+    }
+
+    public void deleteGift(Gift gift) {
+        new Thread(() -> giftDao.delete(gift)).start();
+    }
+
+    public void clearAllGifts() {
+        new Thread(() -> giftDao.deleteAll()).start();
     }
 }
