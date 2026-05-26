@@ -118,7 +118,11 @@ public class HomeFragment extends Fragment {
                 return;
             }
 
-            viewModel.generateGifts(recipient, occasion, interests, budget);
+            String sessionId = requireContext()
+                    .getSharedPreferences("giftgenius_prefs", 0)
+                    .getString("session_id", "android_" + System.currentTimeMillis());
+
+            viewModel.generateGifts(sessionId, recipient, occasion, interests, budget);
         });
     }
 }

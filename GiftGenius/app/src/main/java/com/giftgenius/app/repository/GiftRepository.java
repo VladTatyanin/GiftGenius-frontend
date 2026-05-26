@@ -47,12 +47,14 @@ public class GiftRepository {
         return instance;
     }
 
-    public void generateGifts(String recipient, String occasion,
+    public void generateGifts(String sessionId, String recipient, String occasion,
                               String interests, String budget,
                               GiftCallback callback) {
 
-        String sessionId = "android_" + System.currentTimeMillis();
         GenerateRequest request = new GenerateRequest(recipient, occasion, interests, budget);
+        if (sessionId != null) {
+            request.setSessionId(sessionId);
+        }
 
         ApiClient.getClient().generateGifts(request).enqueue(new Callback<GenerateResponse>() {
             @Override
@@ -61,15 +63,20 @@ public class GiftRepository {
                     String answer = response.body().getAnswer();
                     Log.d(TAG, "Server response: " + answer);
 
-                    List<Gift> gifts = parseGiftsFromAnswer(answer);
+                    List<Gift> newGifts = parseGiftsFromAnswer(answer);
 
                     new Thread(() -> {
-                        for (Gift gift : gifts) {
-                            giftDao.insert(gift);
+                        giftDao.deleteNonFavorites();
+
+                        for (Gift gift : newGifts) {
+                            Gift existing = giftDao.findByName(gift.getName());
+                            if (existing == null) {
+                                giftDao.insert(gift);
+                            }
                         }
                     }).start();
 
-                    callback.onSuccess(gifts);
+                    callback.onSuccess(newGifts);
                 } else {
                     callback.onError("Ошибка сервера: " + response.code());
                 }

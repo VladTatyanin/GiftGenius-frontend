@@ -38,4 +38,10 @@ public interface GiftDao {
 
     @Query("DELETE FROM gifts")
     void deleteAll();
+
+    @Query("DELETE FROM gifts WHERE isFavorite = 0")
+    void deleteNonFavorites();
+
+    @Query("SELECT * FROM gifts WHERE name = :name LIMIT 1")
+    Gift findByName(String name);
 }

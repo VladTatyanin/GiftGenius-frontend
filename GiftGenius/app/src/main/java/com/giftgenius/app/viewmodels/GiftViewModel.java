@@ -24,12 +24,12 @@ public class GiftViewModel extends AndroidViewModel {
         this.offlineMode = new MutableLiveData<>();
     }
 
-    public void generateGifts(String recipient, String occasion,
+    public void generateGifts(String sessionId, String recipient, String occasion,
                               String interests, String budget) {
         loading.setValue(true);
         error.setValue(null);
 
-        repository.generateGifts(recipient, occasion, interests, budget,
+        repository.generateGifts(sessionId, recipient, occasion, interests, budget,
                 new GiftRepository.GiftCallback() {
                     @Override
                     public void onSuccess(List<Gift> gifts) {
@@ -38,9 +38,9 @@ public class GiftViewModel extends AndroidViewModel {
                     }
 
                     @Override
-                    public void onError(String error) {
+                    public void onError(String errorMsg) {
                         loading.setValue(false);
-                        GiftViewModel.this.error.setValue(error);
+                        error.setValue(errorMsg);
                         offlineMode.setValue(true);
                     }
                 });
