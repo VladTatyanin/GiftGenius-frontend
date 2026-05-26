@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#ff6978</color>
+    <color name="accent_variant">#ff4d5e</color>
+    <color name="background">#fffcf9</color>
+    <color name="card_background">#E0F7FA</color>
+    <color name="error">#FF5252</color>
+    <color name="favorite_active">#ff6978</color>
+    <color name="favorite_inactive">#BDBDBD</color>
+    <color name="primary">#b1ede8</color>
+    <color name="primary_variant">#8fd4d0</color>
+    <color name="surface">#ffffff</color>
+    <color name="text_primary">#000000</color>
+    <color name="text_secondary">#757575</color>
+    <string name="added_to_favorites">Добавлено в избранное</string>
+    <string name="app_name">GiftGenius</string>
+    <string name="btn_buy">Купить на Ozon/WB</string>
+    <string name="btn_find_gifts">Найти подарки</string>
+    <string name="btn_generate">Сгенерировать</string>
+    <string name="btn_retry">Повторить</string>
+    <string name="empty_favorites">Здесь будут\nсохранённые подарки</string>
+    <string name="error_load_failed">Не удалось загрузить идеи</string>
+    <string name="error_no_connection">Проверьте подключение к интернету</string>
+    <string name="error_no_results">По вашим параметрам не найдено, но мы подобрали похожие варианты</string>
+    <string name="hint_budget">Бюджет</string>
+    <string name="hint_interests">Интересы</string>
+    <string name="hint_occasion">Повод</string>
+    <string name="hint_recipient">Кому подарок?</string>
+    <string name="loading">Идеи для подарка</string>
+    <string name="offline_mode">Работаем офлайн</string>
+    <string name="price_format">%d ₽</string>
+    <string name="removed_from_favorites">Удалено из избранного</string>
+    <string name="tab_favorites">Избранное</string>
+    <string name="tab_home">Главная</string>
+    <string name="tab_profile">Профиль</string>
+    <style name="Theme.GiftGenius" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_variant</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorSecondaryVariant">@color/accent_variant</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnPrimary">@color/text_primary</item>
+        <item name="colorOnSecondary">@color/text_primary</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:statusBarColor">@color/primary</item>
+    </style>
+</resources>

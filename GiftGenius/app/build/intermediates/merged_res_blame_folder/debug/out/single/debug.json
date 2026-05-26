@@ -1,0 +1,146 @@
+[
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\layout_fragment_home.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\layout\\fragment_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\drawable_bg_circle.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\drawable\\bg_circle.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\mipmap-xhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\drawable_ic_delete.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\drawable\\ic_delete.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\layout_item_gift.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\layout\\item_gift.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\xml_backup_rules.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\xml\\backup_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\xml_data_extraction_rules.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\xml\\data_extraction_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\menu_bottom_nav_menu.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\menu\\bottom_nav_menu.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\drawable_ic_favorite.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\drawable\\ic_favorite.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\drawable_ic_favorite_filled.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\drawable\\ic_favorite_filled.xml"
+    },
+    {
+        "merged": "com.giftgenius.app-merged_res-36:/layout_fragment_home.xml.flat",
+        "source": "com.giftgenius.app-main-38:/layout/fragment_home.xml"
+    },
+    {
+        "merged": "com.giftgenius.app-merged_res-36:/layout_activity_main.xml.flat",
+        "source": "com.giftgenius.app-main-38:/layout/activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\mipmap-hdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\layout_fragment_favorites.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\layout\\fragment_favorites.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\drawable_ic_gift_placeholder.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\drawable\\ic_gift_placeholder.xml"
+    },
+    {
+        "merged": "com.giftgenius.app-merged_res-36:/layout_item_gift.xml.flat",
+        "source": "com.giftgenius.app-main-38:/layout/item_gift.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\drawable_ic_launcher_background.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\drawable\\ic_launcher_background.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\drawable_ic_profile.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\drawable\\ic_profile.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\mipmap-xxhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\mipmap-mdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.giftgenius.app-merged_res-36:/layout_fragment_favorites.xml.flat",
+        "source": "com.giftgenius.app-main-38:/layout/fragment_favorites.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\mipmap-mdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\layout_item_history.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\layout\\item_history.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\mipmap-anydpi_ic_launcher.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\mipmap-anydpi\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\mipmap-anydpi_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\mipmap-anydpi\\ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\mipmap-xhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\color_nav_item_color.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\color\\nav_item_color.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\mipmap-xxhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\layout_fragment_profile.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\layout\\fragment_profile.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\drawable_ic_home.xml.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\drawable\\ic_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\mipmap-xxxhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "com.giftgenius.app-merged_res-36:/layout_fragment_profile.xml.flat",
+        "source": "com.giftgenius.app-main-38:/layout/fragment_profile.xml"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\mipmap-xxxhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-merged_res-36:\\mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\vladi\\.gradle\\daemon\\8.13\\com.giftgenius.app-main-38:\\mipmap-hdpi\\ic_launcher.webp"
+    }
+]
