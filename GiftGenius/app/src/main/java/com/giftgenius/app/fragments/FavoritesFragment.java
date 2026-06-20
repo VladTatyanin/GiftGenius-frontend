@@ -5,14 +5,14 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
+import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 import com.giftgenius.app.R;
 import com.giftgenius.app.adapters.GiftAdapter;
+import com.giftgenius.app.databinding.FragmentFavoritesBinding;
 import com.giftgenius.app.models.Gift;
 import com.giftgenius.app.repository.GiftRepository;
 import com.giftgenius.app.viewmodels.GiftViewModel;
@@ -20,8 +20,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FavoritesFragment extends Fragment {
-    private RecyclerView rvFavorites;
-    private TextView tvEmpty;
+
+    private FragmentFavoritesBinding binding;
     private GiftAdapter giftAdapter;
     private GiftViewModel viewModel;
     private List<Gift> favoriteList = new ArrayList<>();
@@ -31,19 +31,16 @@ public class FavoritesFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater,
                              @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_favorites, container, false);
+        binding = FragmentFavoritesBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        initViews(view);
+        super.onViewCreated(view, savedInstanceState);
+
         setupViewModel();
         setupAdapter();
-    }
-
-    private void initViews(View view) {
-        rvFavorites = view.findViewById(R.id.rv_favorites);
-        tvEmpty = view.findViewById(R.id.tv_empty_favorites);
     }
 
     private void setupViewModel() {
@@ -55,11 +52,11 @@ public class FavoritesFragment extends Fragment {
                 favoriteList.clear();
                 favoriteList.addAll(favorites);
                 giftAdapter.notifyDataSetChanged();
-                rvFavorites.setVisibility(View.VISIBLE);
-                tvEmpty.setVisibility(View.GONE);
+                binding.rvFavorites.setVisibility(View.VISIBLE);
+                binding.tvEmptyFavorites.setVisibility(View.GONE);
             } else {
-                rvFavorites.setVisibility(View.GONE);
-                tvEmpty.setVisibility(View.VISIBLE);
+                binding.rvFavorites.setVisibility(View.GONE);
+                binding.tvEmptyFavorites.setVisibility(View.VISIBLE);
             }
         });
         viewModel.loadFavorites();
@@ -68,8 +65,18 @@ public class FavoritesFragment extends Fragment {
     private void setupAdapter() {
         giftAdapter = new GiftAdapter(favoriteList, gift -> {
             viewModel.toggleFavorite(gift);
+            Toast.makeText(getContext(),
+                    gift.isFavorite() ? R.string.removed_from_favorites : R.string.added_to_favorites,
+                    Toast.LENGTH_SHORT).show();
         });
-        rvFavorites.setLayoutManager(new LinearLayoutManager(getContext()));
-        rvFavorites.setAdapter(giftAdapter);
+
+        binding.rvFavorites.setLayoutManager(new LinearLayoutManager(getContext()));
+        binding.rvFavorites.setAdapter(giftAdapter);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }
